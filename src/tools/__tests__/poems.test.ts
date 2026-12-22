@@ -64,12 +64,33 @@ describe("getPoem", () => {
     const result = await getPoem(mockClient, { id: "nonexistent" });
 
     expect(result).toEqual({
+      isError: true,
       content: [
         {
           type: "text",
           text: `Error: ${JSON.stringify(mockError, null, 2)}`,
         },
       ],
+    });
+  });
+
+  it("should return the API error message as a failure on 404", async () => {
+    const message = "Poem not found";
+
+    mockClient.GET.mockResolvedValue({
+      data: undefined,
+      error: { error: message },
+      response: {
+        ok: false,
+        status: 404,
+      } as Response,
+    });
+
+    const result = await getPoem(mockClient, { id: "old123" });
+
+    expect(result).toEqual({
+      isError: true,
+      content: [{ type: "text", text: `Error: ${message}` }],
     });
   });
 
@@ -86,6 +107,7 @@ describe("getPoem", () => {
     const result = await getPoem(mockClient, { id: "abc123" });
 
     expect(result).toEqual({
+      isError: true,
       content: [
         {
           type: "text",
@@ -103,6 +125,7 @@ describe("getPoem", () => {
     const result = await getPoem(mockClient, { id: "abc123" });
 
     expect(result).toEqual({
+      isError: true,
       content: [
         {
           type: "text",
@@ -118,6 +141,7 @@ describe("getPoem", () => {
     const result = await getPoem(mockClient, { id: "abc123" });
 
     expect(result).toEqual({
+      isError: true,
       content: [
         {
           type: "text",
@@ -350,6 +374,7 @@ describe("searchPoems", () => {
     const result = await searchPoems(mockClient, { keyword: "test" });
 
     expect(result).toEqual({
+      isError: true,
       content: [
         {
           type: "text",
@@ -367,6 +392,7 @@ describe("searchPoems", () => {
     const result = await searchPoems(mockClient, { keyword: "test" });
 
     expect(result).toEqual({
+      isError: true,
       content: [
         {
           type: "text",
@@ -382,6 +408,7 @@ describe("searchPoems", () => {
     const result = await searchPoems(mockClient, { keyword: "test" });
 
     expect(result).toEqual({
+      isError: true,
       content: [
         {
           type: "text",
@@ -440,10 +467,10 @@ describe("createPoem", () => {
     });
   });
 
-  it("should handle API errors when creating a poem", async () => {
+  it("should keep the validation details on 422", async () => {
     const mockError = {
-      error: "bad_request",
-      message: "Invalid poem data",
+      error: "Failed to create poem",
+      details: ["Content can't be blank"],
     };
 
     mockClient.POST.mockResolvedValue({
@@ -451,7 +478,7 @@ describe("createPoem", () => {
       error: mockError,
       response: {
         ok: false,
-        status: 400,
+        status: 422,
       } as Response,
     });
 
@@ -460,12 +487,34 @@ describe("createPoem", () => {
     });
 
     expect(result).toEqual({
+      isError: true,
       content: [
         {
           type: "text",
           text: `Error: ${JSON.stringify(mockError, null, 2)}`,
         },
       ],
+    });
+  });
+
+  it("should return the reason and settings URL as a failure on 403", async () => {
+    const message =
+      "Writing poems from connected apps is not allowed. You can allow it in pplog settings: https://example.com/settings";
+
+    mockClient.POST.mockResolvedValue({
+      data: undefined,
+      error: { error: message },
+      response: {
+        ok: false,
+        status: 403,
+      } as Response,
+    });
+
+    const result = await createPoem(mockClient, { content: "Test Poem" });
+
+    expect(result).toEqual({
+      isError: true,
+      content: [{ type: "text", text: `Error: ${message}` }],
     });
   });
 
@@ -479,6 +528,7 @@ describe("createPoem", () => {
     });
 
     expect(result).toEqual({
+      isError: true,
       content: [
         {
           type: "text",
@@ -496,6 +546,7 @@ describe("createPoem", () => {
     });
 
     expect(result).toEqual({
+      isError: true,
       content: [
         {
           type: "text",

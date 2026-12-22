@@ -99,6 +99,17 @@ describe("error formatters", () => {
     ).toBe(expectedText);
   });
 
+  it("should mark tool errors as failures", () => {
+    expect(formatToolError(new Error("test")).isError).toBe(true);
+  });
+
+  it("should unwrap a body that only has an error string", () => {
+    expect(
+      (formatToolError({ error: "Poem not found" }).content[0] as TextContent)
+        .text,
+    ).toBe("Error: Poem not found");
+  });
+
   it("should maintain correct structure for each error formatter", () => {
     const error = new Error("test");
     const uri = "test://uri";

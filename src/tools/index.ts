@@ -16,7 +16,8 @@ export function setupTools(server: McpServer, context: MCPContext): void {
     "get-poem",
     {
       title: "Get Poem",
-      description: "Retrieves a poem from pplog by ID.",
+      description:
+        "Retrieves a poem from pplog by ID. The user's pplog settings may limit readable poems to a recent period; older poems are then reported as not found.",
       inputSchema: getPoemSchema.shape,
       annotations: {
         readOnlyHint: true,
@@ -33,7 +34,7 @@ export function setupTools(server: McpServer, context: MCPContext): void {
     {
       title: "Search Poems",
       description:
-        "Searches for poems in pplog with advanced query syntax support.",
+        "Searches for poems in pplog with advanced query syntax support. The user's pplog settings may limit readable poems to a recent period; older poems are then omitted from the results.",
       inputSchema: searchPoemsSchema.shape,
       annotations: {
         readOnlyHint: true,
@@ -50,7 +51,7 @@ export function setupTools(server: McpServer, context: MCPContext): void {
     {
       title: "Create Poem",
       description:
-        "Creates a pplog poem: a casual short note (not literary verse). Posting hides your previous poem from other readers.",
+        "Creates a pplog poem: a casual short note (not literary verse). Posting hides your previous poem from other readers. The user's pplog settings may disallow posting; if so, tell the user the reason and the settings URL from the error.",
       inputSchema: createPoemSchema.shape,
       annotations: {
         readOnlyHint: false,
