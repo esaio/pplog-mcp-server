@@ -33,11 +33,19 @@ Convert relative terms to absolute dates for accurate searching.**
 - Date search:
   - date:2023 (year), date:2023-10 (month), date:2023-10-11 (day)
   - date>2023-10-01, date>=2023-10-01, date<2023-10-01, date<=2023-10-01
-  - before:2023-10-01, after:2023-10-01
+  - before:2023-10-01 (earlier than that day), after:2023-10-01 (that day or later)
 - Logical operators:
   - AND (case-insensitive) or just space
   - OR (case-insensitive)
 - Grouping: (keyword1 OR keyword2) AND keyword3
+
+## Examples for Looking Back (assuming today is 2026-12-22):
+- On this day in past years: "date:2025-12-22 OR date:2024-12-22 OR date:2023-12-22"
+- The past month: "after:2026-11-22"
+- A specific period: "after:2026-04-01 before:2026-07-01"
+- This month in past years: "date:2025-12 OR date:2024-12"
+- A topic in a period: "引っ越し date:2026"
+- A topic, excluding another: "(旅行 OR 散歩) -仕事"
 
 Empty string returns all your poems.`,
     ),
