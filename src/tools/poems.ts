@@ -31,9 +31,9 @@ Convert relative terms to absolute dates for accurate searching.**
 - Basic search: "keyword" for partial match, "exact phrase" for exact match
 - Negative search: "-keyword" to exclude
 - Date search:
-  - date:2023 (year), date:2023-10 (month), date:2023-10-11 (day)
-  - date:>2023-10-01, date:>=2023-10-01, date:<2023-10-01, date:<=2023-10-01 (the colon is required)
-  - before:2023-10-01 (earlier than that day), after:2023-10-01 (that day or later)
+  - date:2026 (year), date:2026-10 (month), date:2026-10-11 (day)
+  - date:>2026-10-01, date:>=2026-10-01, date:<2026-10-01, date:<=2026-10-01 (the colon is required)
+  - before:2026-10-01 (earlier than that day), after:2026-10-01 (that day or later)
 - Logical operators:
   - AND (case-insensitive) or just space
   - OR (case-insensitive)
