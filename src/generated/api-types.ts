@@ -43,6 +43,19 @@ export interface paths {
                 /** Format: date-time */
                 updated_at: string;
                 images: string[];
+                original_poem: {
+                  id: string;
+                  title: string;
+                  content: string | null;
+                  content_html: string | null;
+                  /** Format: date-time */
+                  created_at: string;
+                  /** Format: date-time */
+                  updated_at: string;
+                  images: string[];
+                } | null;
+                quoted_content: string | null;
+                quoted_image: boolean | null;
               }[];
               pagination: {
                 current_page: number;
@@ -105,6 +118,19 @@ export interface paths {
               /** Format: date-time */
               updated_at: string;
               images: string[];
+              original_poem: {
+                id: string;
+                title: string;
+                content: string | null;
+                content_html: string | null;
+                /** Format: date-time */
+                created_at: string;
+                /** Format: date-time */
+                updated_at: string;
+                images: string[];
+              } | null;
+              quoted_content: string | null;
+              quoted_image: boolean | null;
             };
           };
         };
@@ -115,6 +141,17 @@ export interface paths {
           };
           content: {
             "application/json": unknown;
+          };
+        };
+        /** @description Forbidden */
+        403: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "application/json": {
+              error: string;
+            };
           };
         };
         /** @description Unprocessable Entity */
@@ -172,6 +209,19 @@ export interface paths {
               /** Format: date-time */
               updated_at: string;
               images: string[];
+              original_poem: {
+                id: string;
+                title: string;
+                content: string | null;
+                content_html: string | null;
+                /** Format: date-time */
+                created_at: string;
+                /** Format: date-time */
+                updated_at: string;
+                images: string[];
+              } | null;
+              quoted_content: string | null;
+              quoted_image: boolean | null;
             };
           };
         };
@@ -239,6 +289,19 @@ export interface paths {
               /** Format: date-time */
               updated_at: string;
               images: string[];
+              original_poem: {
+                id: string;
+                title: string;
+                content: string | null;
+                content_html: string | null;
+                /** Format: date-time */
+                created_at: string;
+                /** Format: date-time */
+                updated_at: string;
+                images: string[];
+              } | null;
+              quoted_content: string | null;
+              quoted_image: boolean | null;
             };
           };
         };
@@ -249,6 +312,17 @@ export interface paths {
           };
           content: {
             "application/json": unknown;
+          };
+        };
+        /** @description Forbidden */
+        403: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            "application/json": {
+              error: string;
+            };
           };
         };
         /** @description Not Found */

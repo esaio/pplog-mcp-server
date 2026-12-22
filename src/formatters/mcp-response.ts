@@ -4,7 +4,22 @@ import type {
   ReadResourceResult,
 } from "@modelcontextprotocol/sdk/types.js";
 
+// details など他の情報を持つ本文は、失わないように対象外にする
+function isErrorOnlyBody(error: unknown): error is { error: string } {
+  return (
+    typeof error === "object" &&
+    error !== null &&
+    "error" in error &&
+    typeof error.error === "string" &&
+    Object.keys(error).length === 1
+  );
+}
+
 function formatErrorText(error: unknown): string {
+  if (isErrorOnlyBody(error)) {
+    return `Error: ${error.error}`;
+  }
+
   return error instanceof Error
     ? `Error: ${error.message}`
     : typeof error === "number" && error !== null
@@ -56,6 +71,7 @@ export function formatPromptResponse(message: string): GetPromptResult {
 
 export function formatToolError(error: unknown): CallToolResult {
   return {
+    isError: true,
     content: [
       {
         type: "text",
