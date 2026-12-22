@@ -499,7 +499,7 @@ describe("createPoem", () => {
 
   it("should return the reason and settings URL as a failure on 403", async () => {
     const message =
-      "Writing poems from connected apps is not allowed. You can allow it in pplog settings: https://example.com/settings";
+      "Writing poems from connected apps is not allowed. You can allow it in pplog settings: https://pplog.net/my/integration_permission/edit";
 
     mockClient.POST.mockResolvedValue({
       data: undefined,
