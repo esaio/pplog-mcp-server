@@ -32,7 +32,7 @@ Convert relative terms to absolute dates for accurate searching.**
 - Negative search: "-keyword" to exclude
 - Date search:
   - date:2023 (year), date:2023-10 (month), date:2023-10-11 (day)
-  - date>2023-10-01, date>=2023-10-01, date<2023-10-01, date<=2023-10-01
+  - date:>2023-10-01, date:>=2023-10-01, date:<2023-10-01, date:<=2023-10-01 (the colon is required)
   - before:2023-10-01 (earlier than that day), after:2023-10-01 (that day or later)
 - Logical operators:
   - AND (case-insensitive) or just space
